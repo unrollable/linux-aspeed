@@ -197,7 +197,7 @@
 
 &i2c1 {
 	status = "okay";
-	ssif-bmc@10 {
+	ssif-bmc@0x10 {
 		compatible = "ssif-bmc";
 		reg = <0x10>;
 	};
