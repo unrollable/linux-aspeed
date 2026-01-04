@@ -1329,24 +1329,20 @@ static void ast2600_i2c_target_byte_irq(struct ast2600_i2c_bus *i2c_bus, u32 sts
 		i2c_slave_event(i2c_bus->target, I2C_SLAVE_WRITE_REQUESTED, &value);
 		/* first address match is address */
 		byte_data = AST2600_I2CC_GET_RX_BUFF(i2c_buff);
-		printk("write requested:received data %x\n", byte_data);
 		break;
 	case AST2600_I2CS_RX_DONE | AST2600_I2CS_WAIT_RX_DMA:
 		byte_data = AST2600_I2CC_GET_RX_BUFF(i2c_buff);
-		printk("write: received data %x\n", byte_data);
 		i2c_slave_event(i2c_bus->target, I2C_SLAVE_WRITE_RECEIVED, &byte_data);
 		break;
 	case AST2600_I2CS_SLAVE_MATCH | AST2600_I2CS_RX_DONE | AST2600_I2CS_WAIT_TX_DMA:
 		cmd |= AST2600_I2CS_TX_CMD;
 		byte_data = AST2600_I2CC_GET_RX_BUFF(i2c_buff);
 		i2c_slave_event(i2c_bus->target, I2C_SLAVE_READ_REQUESTED, &byte_data);
-		printk("read requested: write data %x\n", byte_data);
 		writel(byte_data, i2c_bus->reg_base + AST2600_I2CC_STS_AND_BUFF);
 		break;
 	case AST2600_I2CS_TX_ACK | AST2600_I2CS_WAIT_TX_DMA:
 		cmd |= AST2600_I2CS_TX_CMD;
 		i2c_slave_event(i2c_bus->target, I2C_SLAVE_READ_PROCESSED, &byte_data);
-		printk("read processed: write data %x\n", byte_data);
 		writel(byte_data, i2c_bus->reg_base + AST2600_I2CC_STS_AND_BUFF);
 		break;
 	case AST2600_I2CS_STOP:
@@ -2285,7 +2281,6 @@ static int ast2600_i2c_probe(struct platform_device *pdev)
 
 	reset_control_deassert(i2c_bus->rst);
 
-	printk("%s:%d\n", __func__, __LINE__);
 	/*
 	i2c_bus->global_regs =
 		syscon_regmap_lookup_by_phandle(dev_of_node(dev), "aspeed,global-regs");
@@ -2311,7 +2306,6 @@ static int ast2600_i2c_probe(struct platform_device *pdev)
 	i2c_bus->target_attached = 0;
 	for (int i = 0; i < AST2600_I2C_TARGET_COUNT; i++)
 		i2c_bus->multi_target[i] = NULL;
-	printk("%s:%d\n", __func__, __LINE__);
 #endif
 	i2c_bus->dev = dev;
 	if (i2c_bus->version == AST2600) {
@@ -2337,7 +2331,6 @@ static int ast2600_i2c_probe(struct platform_device *pdev)
 		i2c_bus->mode = DMA_MODE;
 	}
 
-	printk("%s:%d\n", __func__, __LINE__);
 	/*
 	 * i2c timeout counter: use base clk4 1Mhz,
 	 * per unit: 1/(1000/1024) = 1024us
