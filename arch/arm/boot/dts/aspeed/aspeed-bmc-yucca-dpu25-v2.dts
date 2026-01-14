@@ -221,6 +221,10 @@
 		compatible = "mps,mpq8785";
 		reg = <0x20>;
 	};
+	eeprom@0x54 {
+		compatible = "atmel,24c256", "openbmc,fru";
+		reg = <0x54>;
+	};
 };
 
 &i2c7 {
