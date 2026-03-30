@@ -119,7 +119,8 @@
 	flash@0 {
 		status = "okay";
 		label = "soc";
-		spi-rx-bus-width = <2>;
+		spi-tx-bus-width = <1>;
+		spi-rx-bus-width = <1>;
 		spi-max-frequency = <25000000>;
 	};
 };
